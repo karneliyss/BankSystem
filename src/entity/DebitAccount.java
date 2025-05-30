@@ -4,8 +4,11 @@ import entity.enumeration.Currency;
 import exception.InvalidTransactionException;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 
 public class DebitAccount extends Account {
+
+
     private final BigDecimal interestRate;
 
     public DebitAccount(Client owner, BigDecimal initialBalance, Currency currency, BigDecimal interestRate) {
@@ -26,13 +29,21 @@ public class DebitAccount extends Account {
         if (amount.compareTo(BigDecimal.ZERO) <= 0) {
             throw new InvalidTransactionException("Amount must be greater than zero");
         }
+        if (balance.compareTo(amount) < 0) {
+            throw new InvalidTransactionException("You can't withdraw negative amount");
+        }
         balance = balance.subtract(amount);
     }
 
 
     @Override
     public void applyInterest() {
-        //balance = balance.multiply(interestRate);
+        BigDecimal rate = balance.multiply(interestRate).divide(BigDecimal.valueOf(36500), RoundingMode.HALF_EVEN).setScale(2, RoundingMode.HALF_UP);
+        balance = balance.add(rate);
+    }
+
+    public BigDecimal getInterestRate() {
+        return interestRate;
     }
 
 
