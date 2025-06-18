@@ -26,11 +26,11 @@ public abstract class Client {
 
     public abstract String getInfo();
 
-    public List<Account> addAccount(Account account) {
+    public void addAccount(Account account) {
         accounts.add(account);
     }
 
-    public List<Account> deleteAccount(Account account) {
+    public void deleteAccount(Account account) {
         accounts.remove(account);
     }
 }

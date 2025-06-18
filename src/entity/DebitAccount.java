@@ -21,7 +21,7 @@ public class DebitAccount extends Account {
         if (amount.compareTo(BigDecimal.ZERO) <= 0) {
             throw new InvalidTransactionException("Amount must be greater than zero");
         }
-        balance = balance.add(amount);
+        balance = balance.add(amount.setScale(2, RoundingMode.HALF_EVEN));
     }
 
     @Override
@@ -32,13 +32,14 @@ public class DebitAccount extends Account {
         if (balance.compareTo(amount) < 0) {
             throw new InvalidTransactionException("You can't withdraw negative amount");
         }
-        balance = balance.subtract(amount);
+        balance = balance.subtract(amount.setScale(2, RoundingMode.HALF_EVEN));
     }
 
 
     @Override
     public void applyInterest() {
-        BigDecimal rate = balance.multiply(interestRate).divide(BigDecimal.valueOf(36500), RoundingMode.HALF_EVEN).setScale(2, RoundingMode.HALF_UP);
+        BigDecimal rate = balance.multiply(interestRate).divide(BigDecimal.valueOf(36500),
+                RoundingMode.HALF_EVEN).setScale(2, RoundingMode.HALF_EVEN);
         balance = balance.add(rate);
     }
 

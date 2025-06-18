@@ -32,7 +32,7 @@ public class CreditAccount extends Account {
         if (amount.compareTo(BigDecimal.ZERO) <= 0) {
             throw new InvalidTransactionException("Amount must be greater than zero");
         }
-        balance = balance.add(amount);
+        balance = balance.add(amount.setScale(2, RoundingMode.HALF_UP));
     }
 
     @Override
@@ -43,12 +43,12 @@ public class CreditAccount extends Account {
         if (balance.subtract(amount).compareTo(creditLimit.negate()) < 0) {
             throw new InvalidTransactionException("Cannot withdraw negative amount");
         }
-        balance = balance.subtract(amount);
+        balance = balance.subtract(amount.setScale(2, RoundingMode.HALF_EVEN));
     }
 
     @Override
     public void applyInterest() {
-        if (balance.abs().compareTo(BigDecimal.ZERO) < 0) {
+        if (balance.compareTo(BigDecimal.ZERO) < 0) {
             BigDecimal rate = balance.abs().multiply(commissionRate).divide(BigDecimal.valueOf(100),
                     RoundingMode.HALF_EVEN);
             balance = balance.subtract(rate);
